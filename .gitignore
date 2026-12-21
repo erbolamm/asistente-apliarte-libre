@@ -1,0 +1,44 @@
+# .gitignore - Asistente ApliArte (Edicion Libre)
+.DS_Store
+.AppleDouble
+.LSOverride
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+env/
+venv/
+.venv/
+
+# Secretos y credenciales locales
+.env
+.env.*
+*.pem
+*.p8
+*.p12
+*.pfx
+*.ppk
+*.key
+*.token
+credentials.json
+*client_secret*.json
+*oauth*.json
+*token*.json
+
+# Registros y estado efimero
+*.log
+*.pid
+/tmp/
+/run/
+.engram/
+.playwright-mcp/
+.atl/
+.codegraph/
+scratch/
+
+# Estado soberano privado del titular (se respalda en Google Drive, nunca en Git publico)
+memoria/
+control-erbolamm/
+configuracion-oficina.json
+tareas/configuracion-oficina.json
+herramientas/runtimes-nodos/

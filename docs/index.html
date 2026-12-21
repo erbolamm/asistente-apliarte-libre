@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente ApliArte — Edición Libre y de Código Abierto · ApliArte</title>
+  <meta name="description" content="Asistente ApliArte (Edición Libre): asistente local por nodo para macOS, Windows y Linux con Supervisor Global opcional incrustado y respaldo privado de .gitignore en Google Drive.">
+  <meta name="theme-color" content="#fdfdfd" id="metaThemeColor">
+
+  <link rel="icon" type="image/svg+xml" href="assets/logo-apliarte.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Asistente ApliArte">
+  <meta property="og:title" content="Asistente ApliArte — Edición Libre · ApliArte">
+  <meta property="og:description" content="Asistente ApliArte (Edición Libre): asistente local por nodo para macOS, Windows y Linux con Supervisor Global opcional incrustado y respaldo privado de .gitignore en Google Drive.">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('apliarte-landing-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          var meta = document.getElementById('metaThemeColor');
+          if (meta) meta.setAttribute('content', '#303030');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --brand-blue: #005fa9;
+      --brand-navy: #00467b;
+      --brand-cyan: #5ecef5;
+      --brand-glow: #8fd5fa;
+      --brand-warm: #e8955e;
+      --brand-sky-soft: rgba(94, 206, 245, 0.14);
+      --accent-gradient: linear-gradient(135deg, #005fa9 0%, #5ecef5 100%);
+
+      --bg: #fdfdfd;
+      --bg-radial: rgba(94, 206, 245, 0.14);
+      --surface: #ffffff;
+      --surface-elevated: #f3f7fb;
+      --surface-glass: rgba(253, 253, 253, 0.92);
+      --border: #d9d9d9;
+      --border-strong: #a6a6a6;
+
+      --text: #303030;
+      --muted: #5a5a5a;
+      --accent: #005fa9;
+      --accent-ink: #fdfdfd;
+      --code-bg: #f4f7fa;
+
+      --radius: 16px;
+      --radius-sm: 10px;
+      --max-w: 1080px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #303030;
+      --bg-radial: rgba(0, 95, 169, 0.28);
+      --surface: #00467b;
+      --surface-elevated: #005fa9;
+      --surface-glass: rgba(0, 70, 123, 0.94);
+      --border: rgba(94, 206, 245, 0.25);
+      --border-strong: rgba(143, 213, 250, 0.55);
+
+      --text: #fdfdfd;
+      --muted: #d9d9d9;
+      --accent: #5ecef5;
+      --accent-ink: #303030;
+      --code-bg: #303030;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(900px 460px at 50% -80px, var(--bg-radial), transparent 70%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color 150ms ease; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--brand-cyan); outline-offset: 2px; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 8px; display: block; }
+
+    .brand-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--brand-sky-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .btn-nav, .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 150ms ease, border-color 150ms ease;
+    }
+    .btn-nav { padding: 8px 14px; font-size: 0.88rem; background: var(--accent); color: var(--accent-ink); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border: 1px solid transparent; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-nav:hover, .btn-primary:hover, .btn-secondary:hover { text-decoration: none; transform: translateY(-1px); }
+
+    .hero { padding: 64px 0 40px; }
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-warm); }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+    }
+    .text-accent {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html[data-theme="dark"] .text-accent {
+      background: none;
+      color: var(--brand-cyan);
+    }
+
+    .subtitle { font-size: 1.08rem; color: var(--muted); max-width: 780px; margin: 0 0 26px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .req-note { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+    section { padding: 36px 0; }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); margin: 0 0 10px; letter-spacing: -0.015em; }
+    .section-lead { color: var(--muted); max-width: 720px; margin: 0 0 24px; }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .bento-card {
+      grid-column: span 3;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--brand-sky-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .card-icon svg { width: 20px; height: 20px; fill: currentColor; }
+    .bento-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .bento-card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .steps { display: grid; gap: 16px; }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--brand-sky-soft);
+      color: var(--accent);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step h3 { margin: 0 0 6px; font-size: 1.04rem; }
+    .step p { margin: 0 0 12px; color: var(--muted); font-size: 0.93rem; }
+
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      overflow-x: auto;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88rem; }
+    .copy-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn.copied { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+
+    .privacy-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand-cyan);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .privacy-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .privacy-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .privacy-list li::before { content: "✓"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .privacy-cta { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; justify-self: end; }
+
+    footer {
+      margin-top: 32px;
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; margin-bottom: 10px; }
+    .footer-col h3 { margin: 0 0 10px; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text); }
+    .footer-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .footer-col a { color: var(--muted); }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    @media (max-width: 900px) {
+      .privacy-box, .footer-grid { grid-template-columns: 1fr; }
+      .privacy-cta { justify-self: start; }
+      .bento-card { grid-column: span 6; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body data-repo-slug="asistente-apliarte-libre">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio">
+        <img class="brand-logo" src="assets/logo-apliarte.svg" alt="Logotipo de ApliArte" width="32" height="32">
+        <span>Asistente ApliArte</span>
+        <span class="brand-tag">macOS · Windows · Linux · Supervisor Global opcional</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#caracteristicas">Funcionamiento</a>
+        <a href="#instalacion">Descarga e instalación</a>
+        <a href="#respaldo-drive">Nube y Google Drive</a>
+        <a href="privacidad.html">Privacidad</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema">
+          <svg id="themeIconSun" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.22 5.64a1 1 0 0 1 1.42-1.42l1.41 1.42a1 1 0 0 1-1.41 1.41L4.22 5.64zm12.73 12.72a1 1 0 0 1 1.41-1.41l1.42 1.41a1 1 0 1 1-1.42 1.42l-1.41-1.42zM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1zm17 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM5.64 19.78a1 1 0 0 1-1.42-1.42l1.42-1.41a1 1 0 0 1 1.41 1.41l-1.41 1.42zM18.36 7.05a1 1 0 0 1-1.41-1.41l1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41z"/></svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        </button>
+        <a class="btn-nav" id="navDownloadBtn" href="https://github.com/erbolamm/asistente-apliarte-libre/releases/latest" data-gh-path="/releases/latest">Descargar gratis</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="container">
+    <section class="hero">
+      <div class="badge-row">
+        <div class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span>ApliArte · Gratis · Código abierto (MIT) · 100 % local</span>
+        </div>
+        <div class="badge" id="latestReleaseBadge" aria-live="polite">
+          <span>Descarga siempre actualizada · rama principal y versiones oficiales</span>
+        </div>
+      </div>
+
+      <h1>Un asistente soberano para tu equipo con <span class="text-accent">supervisión global opcional incrustada</span></h1>
+      <p class="subtitle">Gobierna la salud de tu ordenador, detecta las consolas de inteligencia artificial gratuitas o de pago que ya tengas instaladas, anuncia tus proyectos locales y activa cuando lo desees su Supervisor Global de solo lectura sin descargar repositorios adicionales.</p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" id="primaryReleaseBtn" href="https://github.com/erbolamm/asistente-apliarte-libre/releases/latest" data-gh-path="/releases/latest">
+          Descargar última versión publicada
+        </a>
+        <a class="btn-secondary" id="directZipBtn" href="https://github.com/erbolamm/asistente-apliarte-libre/archive/refs/heads/main.zip" data-gh-path="/archive/refs/heads/main.zip">
+          Descargar paquete directo (.zip)
+        </a>
+        <a class="btn-secondary" href="https://github.com/erbolamm/asistente-apliarte-libre" data-gh-path="">
+          Ver código en GitHub
+        </a>
+        <a class="btn-secondary" href="https://oficina.apliarte.com/">
+          Ir a Oficina ApliArte
+        </a>
+      </div>
+      <p class="req-note"><strong>Python 3.10+</strong> (solo biblioteca estándar) · Funciona con terminales gratuitas o de pago (<code>opencode</code>, <code>pi</code>, <code>agy</code>, <code>claude</code>, <code>codex</code>, <code>grok</code>) o en modo determinista sin gastar cuota.</p>
+    </section>
+
+    <section id="caracteristicas">
+      <span class="section-eyebrow">Gobierno local por ordenador + Supervisor Global integrado</span>
+      <h2>Cómo funciona en tu equipo</h2>
+      <p class="section-lead">Diseñado bajo el principio de simplicidad verificable: sin telemetría, sin cuentas obligatorias y con pruebas locales incluidas.</p>
+
+      <div class="bento-grid">
+        <article class="bento-card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.6 8 12 11.7 5.4 8 12 4.3zM5 9.8l6 3.4v6.5l-6-3.4V9.8zm8 9.9v-6.5l6-3.4v6.5l-6 3.4z"/></svg>
+          </span>
+          <h3>Supervisor Global opcional incrustado</h3>
+          <p>Incluye herramientas/auditar_repositorio.py (cero consumo de modelo) y herramientas/arrancar_supervisor.py para supervisar toda tu oficina en estricto solo lectura cuando quieras una segunda mirada global.</p>
+        </article>
+        <article class="bento-card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.6 8 12 11.7 5.4 8 12 4.3zM5 9.8l6 3.4v6.5l-6-3.4V9.8zm8 9.9v-6.5l6-3.4v6.5l-6 3.4z"/></svg>
+          </span>
+          <h3>Federación limpia por nodo (Mac, Windows y Linux)</h3>
+          <p>Cada asistente responde únicamente de su propio ordenador y de los repositorios presentes en su disco, evitando cuellos de botella entre equipos.</p>
+        </article>
+        <article class="bento-card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.6 8 12 11.7 5.4 8 12 4.3zM5 9.8l6 3.4v6.5l-6-3.4V9.8zm8 9.9v-6.5l6-3.4v6.5l-6 3.4z"/></svg>
+          </span>
+          <h3>Memoria privada en .gitignore respaldada en Google Drive</h3>
+          <p>Tu carpeta memoria/ nunca sube a GitHub: herramientas/respaldar_gitignore_drive.py la copia en tu Google Drive privado separada por equipo mientras el código base se actualiza desde la nube.</p>
+        </article>
+        <article class="bento-card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm0 2.3L18.6 8 12 11.7 5.4 8 12 4.3zM5 9.8l6 3.4v6.5l-6-3.4V9.8zm8 9.9v-6.5l6-3.4v6.5l-6 3.4z"/></svg>
+          </span>
+          <h3>Entrevista inicial autoadaptable</h3>
+          <p>Detecta tu sistema operativo y tus herramientas disponibles para configurar el puesto de trabajo sin imponer suscripciones ni servicios externos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="supervision">
+      <div class="privacy-box">
+        <div>
+          <span class="section-eyebrow">Supervisión opcional integrada</span>
+          <h2>Sin repositorios sueltos: supervisor listo cuando lo necesites</h2>
+          <p class="section-lead" style="margin-bottom:0">El Supervisor Global ya viene incrustado dentro de Asistente ApliArte. Es 100 % opcional: si trabajas en tareas sencillas no necesitas abrirlo; cuando abordes decisiones transversales de toda tu oficina, puedes invocarlo en estricto solo lectura con una o dos consolas independientes.</p>
+        </div>
+        <div class="privacy-cta">
+          <a class="btn-secondary" href="#instalacion">Ver comandos de auditoría</a>
+          <a class="btn-secondary" href="https://oficina.apliarte.com/">Ver catálogo en Oficina ApliArte</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="instalacion">
+      <span class="section-eyebrow">Puesta en marcha</span>
+      <h2>Descarga e instalación paso a paso</h2>
+      <p class="section-lead">Los enlaces superiores apuntan siempre a la última entrega disponible en el repositorio oficial.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Descarga o clona Asistente ApliArte en tu ordenador</h3>
+            <p>Instala el núcleo público libre de historial personal en Mac, Windows o Linux.</p>
+            <div class="cmd-row">
+              <code>git clone https://github.com/erbolamm/asistente-apliarte-libre.git &amp;&amp; cd asistente-apliarte-libre</code>
+              <button class="copy-btn" type="button" data-copy="git clone https://github.com/erbolamm/asistente-apliarte-libre.git &amp;&amp; cd asistente-apliarte-libre">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Lanza la entrevista inicial e inventaría tu nodo</h3>
+            <p>Reconoce tus terminales instaladas y los repositorios clonados en ese equipo.</p>
+            <div class="cmd-row">
+              <code>python3 herramientas/bienvenida_asistente.py preguntas --modo cliente</code>
+              <button class="copy-btn" type="button" data-copy="python3 herramientas/bienvenida_asistente.py preguntas --modo cliente">Copiar</button>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Usa el Supervisor Global opcional o respalda tu memoria en Google Drive</h3>
+            <p>Audita en solo lectura sin gastar cuota o activa el respaldo privado en tu nube personal.</p>
+            <div class="cmd-row">
+              <code>python3 herramientas/auditar_repositorio.py --ruta . --estricto-publico</code>
+              <button class="copy-btn" type="button" data-copy="python3 herramientas/auditar_repositorio.py --ruta . --estricto-publico">Copiar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="respaldo-drive">
+      <div class="privacy-box">
+        <div>
+          <span class="section-eyebrow">Actualización limpia + datos soberanos</span>
+          <h2>Código público en la nube, archivos de <code>.gitignore</code> en tu Google Drive</h2>
+          <p class="section-lead" style="margin-bottom:0">Todo lo que pertenece a tu vida diaria (memoria/, notas de relevo y estado de sesión) está protegido en .gitignore y se respalda automáticamente en tu Google Drive privado (excluyendo cachés y archivos .env), para que actualices Asistente ApliArte desde la nube oficial sin exponer jamás tus datos.</p>
+          <ul class="privacy-list">
+            <li>Actualiza mejoras esenciales desde el repositorio público sin conflictos ni exposición de datos propios.</li>
+            <li>Tus carpetas personales ignoradas por Git se copian por equipo en tu Google Drive privado.</li>
+            <li>Las cachés pesadas y los archivos <code>.env</code> crudos quedan excluidos automáticamente por seguridad.</li>
+            <li>Cero analíticas, cero rastreadores externos y licencia abierta MIT verificable línea a línea.</li>
+          </ul>
+        </div>
+        <div class="privacy-cta">
+          <a class="btn-secondary" href="privacidad.html">Leer política de privacidad</a>
+          <a class="btn-secondary" href="https://github.com/erbolamm/asistente-apliarte-libre/blob/main/LICENSE" data-gh-path="/blob/main/LICENSE">Ver licencia MIT</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img class="brand-logo" src="assets/logo-apliarte.svg" alt="Logotipo de ApliArte" width="28" height="28">
+            <span>Asistente ApliArte</span>
+          </div>
+          <p style="margin:0; max-width:360px;">Asistente ApliArte (Edición Libre): asistente local por nodo para macOS, Windows y Linux con Supervisor Global opcional incrustado y respaldo privado de .gitignore en Google Drive.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Repositorio</h3>
+          <ul>
+            <li><a id="footerReleaseLink" href="https://github.com/erbolamm/asistente-apliarte-libre/releases/latest" data-gh-path="/releases/latest">Última descarga (Releases)</a></li>
+            <li><a href="https://github.com/erbolamm/asistente-apliarte-libre/archive/refs/heads/main.zip" data-gh-path="/archive/refs/heads/main.zip">Paquete ZIP actualizado</a></li>
+            <li><a href="https://github.com/erbolamm/asistente-apliarte-libre" data-gh-path="">Código fuente en GitHub</a></li>
+            <li><a href="privacidad.html">Política de privacidad</a></li>
+            <li><a href="https://github.com/erbolamm/asistente-apliarte-libre/blob/main/LICENSE" data-gh-path="/blob/main/LICENSE">Licencia MIT</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Ediciones Libres ApliArte</h3>
+          <ul>
+            <li><a href="https://oficina.apliarte.com/">Oficina ApliArte (Escaparate)</a></li>
+            <li><a href="https://erbolamm.github.io/motor-apliarte/">Motor ApliArte</a></li>
+            <li><a href="https://erbolamm.github.io/asistente-apliarte-libre/">Asistente ApliArte (+ Supervisor Global)</a></li>
+            <li><a href="https://erbolamm.github.io/orquestador-apliarte-libre/">Orquestador ApliArte (+ Supervisor Repo)</a></li>
+            <li><a href="https://erbolamm.github.io/tareas-apliarte/">Tareas ApliArte</a></li>
+            <li><a href="https://erbolamm.github.io/dictado-apliarte/">Dictado ApliArte</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Asistente ApliArte · ApliArte · Licencia MIT</span>
+        <span>100 % local · Cero telemetría</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var owner = 'erbolamm';
+      var repo = document.body.getAttribute('data-repo-slug') || "asistente-apliarte-libre";
+      var host = window.location.hostname;
+      if (host.endsWith('.github.io')) {
+        var detectedOwner = host.slice(0, -'.github.io'.length);
+        var detectedRepo = window.location.pathname.split('/').filter(Boolean)[0];
+        if (detectedOwner && detectedRepo) {
+          owner = detectedOwner;
+          repo = detectedRepo;
+          var base = 'https://github.com/' + owner + '/' + repo;
+          document.querySelectorAll('a[data-gh-path]').forEach(function (a) {
+            a.href = base + a.dataset.ghPath;
+          });
+        }
+      }
+
+      // Auto-resolve latest published GitHub Release (graceful fallback to main.zip on 404 or network rejection)
+      var badge = document.getElementById('latestReleaseBadge');
+      var primaryBtn = document.getElementById('primaryReleaseBtn');
+      var navBtn = document.getElementById('navDownloadBtn');
+      var footerLink = document.getElementById('footerReleaseLink');
+      function isTrustedGithubUrl(url) {
+        return typeof url === 'string' && (
+          url.indexOf('https://github.com/') === 0 ||
+          url.indexOf('https://objects.githubusercontent.com/') === 0
+        );
+      }
+      function applyMainZipFallback() {
+        var fallbackZip = 'https://github.com/' + owner + '/' + repo + '/archive/refs/heads/main.zip';
+        if (primaryBtn) primaryBtn.href = fallbackZip;
+        if (navBtn) navBtn.href = fallbackZip;
+        if (footerLink) footerLink.href = fallbackZip;
+      }
+      if (typeof window.fetch === 'function' && host !== '') {
+        fetch('https://api.github.com/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/releases/latest', {
+          headers: { 'Accept': 'application/vnd.github+json' }
+        })
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            if (data && data.tag_name && isTrustedGithubUrl(data.html_url)) {
+              var candidateAsset = (data.assets && data.assets.length > 0) ? data.assets[0].browser_download_url : null;
+              var assetUrl = isTrustedGithubUrl(candidateAsset) ? candidateAsset : data.html_url;
+              if (badge) badge.textContent = 'Última versión disponible: ' + data.tag_name;
+              if (primaryBtn) {
+                primaryBtn.href = assetUrl;
+                primaryBtn.textContent = 'Descargar ' + data.tag_name + ' (Gratis)';
+              }
+              if (navBtn) navBtn.href = assetUrl;
+              if (footerLink) footerLink.href = data.html_url;
+            } else {
+              applyMainZipFallback();
+            }
+          })
+          .catch(function () {
+            applyMainZipFallback();
+          });
+      }
+
+      // Theme toggle (Sol / Luna)
+      var root = document.documentElement;
+      var metaTheme = document.getElementById('metaThemeColor');
+      var toggle = document.getElementById('themeToggle');
+      var sun = document.getElementById('themeIconSun');
+      var moon = document.getElementById('themeIconMoon');
+
+      function syncThemeIcons() {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        sun.style.display = isDark ? 'block' : 'none';
+        moon.style.display = isDark ? 'none' : 'block';
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#303030' : '#fdfdfd');
+      }
+      syncThemeIcons();
+
+      toggle.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        syncThemeIcons();
+        try { localStorage.setItem('apliarte-landing-theme', next); } catch (e) {}
+      });
+
+      // Copyable terminal commands
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(text).then(function () {
+            var prev = btn.textContent;
+            btn.textContent = 'Copiado';
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.textContent = prev;
+              btn.classList.remove('copied');
+            }, 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

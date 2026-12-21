@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidad — Asistente ApliArte · ApliArte</title>
+  <meta name="description" content="Política de privacidad verificable de Asistente ApliArte: ejecución 100 % local, cero telemetría y control absoluto de tus datos.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-apliarte.svg">
+  <style>
+    :root {
+      --bg: #fdfdfd;
+      --surface: #ffffff;
+      --border: #d9d9d9;
+      --text: #303030;
+      --muted: #5a5a5a;
+      --accent: #005fa9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #303030;
+        --surface: #00467b;
+        --border: rgba(94, 206, 245, 0.25);
+        --text: #fdfdfd;
+        --muted: #d9d9d9;
+        --accent: #5ecef5;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1 { margin-top: 0; font-size: 1.8rem; }
+    h2 { font-size: 1.18rem; margin-top: 24px; }
+    p, li { color: var(--muted); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="index.html">← Volver a la página principal de Asistente ApliArte</a></p>
+    <h1>Política de Privacidad de Asistente ApliArte</h1>
+    <p><strong>Asistente ApliArte</strong> es software libre y de código abierto publicado por ApliArte bajo licencia MIT con arquitectura 100 % local.</p>
+
+    <h2>1. Cero recopilación de datos personales</h2>
+    <ul>
+      <li>El software se ejecuta íntegramente en el ordenador del usuario (macOS, Windows o Linux).</li>
+      <li>No incluye analíticas, píxeles de seguimiento, cookies publicitarias ni envío oculto de telemetría.</li>
+      <li>ApliArte no recibe tus archivos, memorias, transcripciones, credenciales ni tareas locales.</li>
+    </ul>
+
+    <h2>2. Separación entre código público y carpetas en <code>.gitignore</code></h2>
+    <p>
+      Todo estado personal o empresarial del usuario permanece en rutas listadas dentro de <code>.gitignore</code>.
+      Si el usuario activa la herramienta opcional de respaldo hacia su propio Google Drive, la copia se realiza
+      exclusivamente dentro de su unidad local sincronizada, excluyendo cachés y archivos de secretos <code>.env</code>.
+    </p>
+
+    <h2>3. Consultas públicas opcionales de versión en esta página web</h2>
+    <p>
+      Al visitar esta página informativa en un navegador, el código local de la página puede consultar la interfaz pública
+      de GitHub Releases del propio repositorio únicamente para mostrar la etiqueta de descarga más reciente disponible.
+    </p>
+
+    <p><a href="index.html">Volver a Asistente ApliArte</a> · <a href="https://oficina.apliarte.com/">Oficina ApliArte</a></p>
+  </main>
+</body>
+</html>

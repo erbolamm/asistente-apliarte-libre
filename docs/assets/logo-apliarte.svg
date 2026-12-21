@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logotipo de ApliArte">
+  <defs>
+    <linearGradient id="apliGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#005fa9"/>
+      <stop offset="100%" stop-color="#5ecef5"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#00467b"/>
+  <rect x="7" y="7" width="50" height="50" rx="12" fill="url(#apliGrad)" fill-opacity="0.22" stroke="#5ecef5" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M32 15L47 47H39.5L36.2 39.5H27.8L24.5 47H17L32 15ZM33.4 33L32 29.4L30.6 33H33.4Z" fill="#fdfdfd"/>
+  <circle cx="46" cy="18" r="4" fill="#e8955e"/>
+</svg>
